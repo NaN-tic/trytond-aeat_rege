@@ -8,7 +8,7 @@ from proteus import Model, Wizard
 from trytond.exceptions import UserError, UserWarning
 from trytond.transaction import Transaction
 from trytond.tests.test_tryton import drop_db
-from trytond.tests.tools import activate_modules
+from trytond.modules.account_es.tests.tools import activate_es_modules
 from trytond.modules.company.tests.tools import create_company, get_company
 from trytond.modules.account.tests.tools import (
     create_chart, create_fiscalyear, create_tax, get_accounts)
@@ -35,7 +35,7 @@ class Test(unittest.TestCase):
         super().tearDown()
 
     def test(self):
-        config = activate_modules(['aeat_rege', 'aeat_sii', 'account_es'])
+        config = activate_es_modules(['aeat_rege', 'aeat_sii', 'account_es'])
 
         AccountConfiguration = Model.get('account.configuration')
         Certificate = Model.get('certificate')

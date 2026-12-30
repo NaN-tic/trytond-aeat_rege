@@ -9,7 +9,7 @@ from trytond.modules.account.tests.tools import (
 from trytond.modules.account_invoice.tests.tools import set_fiscalyear_invoice_sequences
 from trytond.modules.company.tests.tools import create_company, get_company
 from trytond.tests.test_tryton import drop_db
-from trytond.tests.tools import activate_modules
+from trytond.modules.account_es.tests.tools import activate_es_modules
 from trytond.transaction import Transaction
 
 
@@ -24,7 +24,7 @@ class TestRetireLegacyTaxes(unittest.TestCase):
         super().tearDown()
 
     def test(self):
-        cfg = activate_modules(['aeat_rege', 'account_es'])
+        cfg = activate_es_modules(['aeat_rege', 'account_es'])
         create_company()
         company = get_company()
         fiscalyear = set_fiscalyear_invoice_sequences(
